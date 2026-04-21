@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>webnots.com took too long to respond.</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Roboto", "Segoe UI", sans-serif;
+      background-color: #ffffff;
+      color: #202124;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 100px 20px 20px;
+    }
+
+    .container {
+      max-width: 560px;
+      width: 100%;
+    }
+
+    .icon-wrapper {
+      margin-bottom: 24px;
+    }
+
+    .icon-wrapper svg {
+      width: 72px;
+      height: 72px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 400;
+      color: #202124;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #5f6368;
+      margin-bottom: 20px;
+    }
+
+    .try-label {
+      font-size: 14px;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+
+    ul {
+      list-style: disc;
+      padding-left: 24px;
+      margin-bottom: 28px;
+    }
+
+    ul li {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    ul li a {
+      color: #1a73e8;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    ul li a:hover {
+      text-decoration: underline;
+    }
+
+    .error-code {
+      font-size: 12px;
+      color: #5f6368;
+      margin-bottom: 24px;
+      letter-spacing: 0.3px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #e0e0e0;
+      margin-bottom: 16px;
+    }
+
+    .details-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .details-link {
+      font-size: 13px;
+      color: #5f6368;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .details-link:hover {
+      color: #202124;
+    }
+
+    .reload-btn {
+      background-color: #1a73e8;
+      color: #ffffff;
+      border: none;
+      padding: 8px 20px;
+      font-size: 14px;
+      font-family: inherit;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+
+    .reload-btn:hover {
+      background-color: #1765cc;
+    }
+
+    .reload-btn:active {
+      background-color: #155db1;
+    }
+
+    /* Modal overlay for links */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 8px;
+      padding: 28px 32px;
+      max-width: 440px;
+      width: 90%;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    }
+
+    .modal h2 {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 12px;
+      color: #202124;
+    }
+
+    .modal p {
+      font-size: 14px;
+      color: #5f6368;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .modal-close {
+      background: #1a73e8;
+      color: #fff;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      font-family: inherit;
+      font-weight: 500;
+      float: right;
+    }
+
+    .modal-close:hover {
+      background: #1765cc;
+    }
+
+    /* Notebook cards in details modal */
+    .notebook-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .notebook-card {
+      background: #f8f9fa;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 12px 14px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .notebook-card:hover {
+      background: #e8f0fe;
+      border-color: #1a73e8;
+    }
+
+    .notebook-card a {
+      color: #1a73e8;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      display: block;
+    }
+
+    .notebook-card a:hover {
+      text-decoration: underline;
+    }
+
+    .modal.details-modal {
+      max-width: 520px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Page icon -->
+    <div class="icon-wrapper">
+      <img src="image.png" alt="icon" width="72" height="72" style="display:block;" />
+    </div>
+
+    <h1>This site can't be reached</h1>
+    <p class="subtitle"><strong>webnots.com</strong> took too long to respond.</p>
+
+    <p class="try-label">Try:</p>
+    <ul>
+      <li><a href="#" onclick="openModal('connection'); return false;">Checking the connection</a></li>
+      <li><a href="#" onclick="openModal('proxy'); return false;">Checking the proxy and the firewall</a></li>
+      <li><a href="#" onclick="openModal('diagnostics'); return false;">Running Network Diagnostics</a></li>
+    </ul>
+
+    <p class="error-code">ERR_CONNECTION_TIMED_OUT</p>
+
+    <hr>
+
+    <div class="details-row">
+      <span class="details-link" onclick="openModal('details')">DETAILS</span>
+      <button class="reload-btn" onclick="location.reload()">Reload</button>
+    </div>
+  </div>
+
+  <!-- Regular Modal -->
+  <div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+    <div class="modal" id="modal-box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-body"></p>
+      <div id="modal-cards" class="notebook-grid" style="display:none;">
+        <div class="notebook-card"><a href="DCT.ipynb" target="_blank">DCT Notebook</a></div>
+        <div class="notebook-card"><a href="Descriptive&Inferential.ipynb" target="_blank">Descriptive &amp; Inferential Stats</a></div>
+        <div class="notebook-card"><a href="DV.ipynb" target="_blank">Data Visualization</a></div>
+        <div class="notebook-card"><a href="Exploration & Performance Evaluation.ipynb" target="_blank">Exploration &amp; Performance</a></div>
+        <div class="notebook-card"><a href="Outlier Detection (Distance & Density Based).ipynb" target="_blank">Outlier Detection</a></div>
+        <div class="notebook-card"><a href="SMOTE.ipynb" target="_blank">SMOTE</a></div>
+        <div class="notebook-card"><a href="Time Series Forecasting.ipynb" target="_blank">Time Series Forecasting</a></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">Close</button>
+      <div style="clear:both"></div>
+    </div>
+  </div>
+
+  <script>
+    const content = {
+      connection: {
+        title: "Check Your Connection",
+        body: "Make sure your device is connected to the internet. Try turning Wi-Fi off and back on, or reconnecting your Ethernet cable. You can also try opening another website to verify your connection is working."
+      },
+      proxy: {
+        title: "Check the Proxy and Firewall",
+        body: "If you're using a proxy server, check your proxy settings under Settings → Advanced → System → Open your computer's proxy settings. Also make sure your firewall or antivirus isn't blocking the connection."
+      },
+      diagnostics: {
+        title: "Run Network Diagnostics",
+        body: "On Windows: Open the Control Panel, go to Network and Internet, and run the Network Troubleshooter. On Mac: Open System Preferences → Network → Assist me → Diagnostics. This can automatically detect and fix common network problems."
+      },
+      details: {
+        title: "Error Details",
+        body: "ERR_CONNECTION_TIMED_OUT\n\nThe server at webnots.com is taking too long to respond. This could mean the server is down, overloaded, or there is an issue with your network routing."
+      }
+    };
+
+    function openModal(type) {
+      const cards = document.getElementById('modal-cards');
+      const body = document.getElementById('modal-body');
+      const box = document.getElementById('modal-box');
+
+      if (type === 'details') {
+        document.getElementById('modal-title').textContent = 'Available Notebooks';
+        body.style.display = 'none';
+        cards.style.display = 'grid';
+        box.classList.add('details-modal');
+      } else {
+        document.getElementById('modal-title').textContent = content[type].title;
+        body.textContent = content[type].body;
+        body.style.display = 'block';
+        cards.style.display = 'none';
+        box.classList.remove('details-modal');
+      }
+      document.getElementById('modal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+    }
+
+    function closeModalOutside(e) {
+      if (e.target === document.getElementById('modal')) closeModal();
+    }
+  </script>
+
+</body>
+</html>
